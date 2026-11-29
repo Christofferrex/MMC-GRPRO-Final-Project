@@ -125,7 +125,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     }
 
     public Bear createOffspring(){
-        return null; //if going in rut gets added, should be easy enough
+        return null; //will be changed if going in rut gets added, should be easy enough to change the methods that would need changing
     }
 
     public void onAnimalDeath(World world) {
