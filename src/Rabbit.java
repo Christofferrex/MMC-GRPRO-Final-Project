@@ -160,4 +160,8 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     public int getHealth() {
         return health;
     }
+
+    public Burrow getBurrow() {
+        return burrow;
+    }
 }
