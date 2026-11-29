@@ -41,6 +41,15 @@ public abstract class Den extends Structure implements NonBlocking {
         }
     }
 
+    public boolean animalInDen(Animal animal) {
+        for (int i = 0; i < currentAnimals.length; i++) {
+            if (currentAnimals[i] == animal) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void animalLeaving(Animal animal){
         for(int i = 0; i < currentAnimals.length; i++){
             if(currentAnimals[i] == animal){

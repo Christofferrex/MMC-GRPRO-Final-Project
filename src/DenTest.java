@@ -1,0 +1,164 @@
+import itumulator.world.Location;
+import itumulator.world.World;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DenTest {
+    World w;
+    WolfDen wd;
+    Burrow b;
+
+    @BeforeEach
+    void setUp() {
+        w = new World(5);
+        wd = new WolfDen(5, 5, new Location(2, 2));
+        b = new Burrow(5, 5, new Location(3, 3));
+
+        w.add(wd);
+        w.add(b);
+
+        w.setTile(new Location(2, 2), wd);
+        w.setTile(new Location(3, 3), b);
+    }
+
+    @AfterEach
+    void tearDown() {
+        w = null;
+        wd = null;
+        b = null;
+    }
+
+    @Test
+    void animalInDen() {
+        //Burrow------------------------------------------------
+        Rabbit r1 = new Rabbit(1, 1, 0, false, b);
+        Rabbit r2 = new Rabbit(1, 1, 0, false, b);
+
+        b.animalEntering(r1);
+        assertTrue(b.animalInDen(r1));
+        assertFalse(b.animalInDen(r2));
+
+        //WolfDen------------------------------------------------
+        Wolf w1 = new Wolf(1, 1, 0, false, wd);
+        Wolf w2 = new Wolf(1, 1, 0, false, wd);
+
+        wd.animalEntering(w1);
+        assertTrue(wd.animalInDen(w1));
+        assertFalse(wd.animalInDen(w2));
+    }
+
+    @Test
+    void isFull() {
+        //Burrow------------------------------------------------
+        for (int i = 0; i < 4; i++) {
+            b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        }
+        assertFalse(b.isFull());
+
+        b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        assertTrue(b.isFull());
+
+        //WolfDen------------------------------------------------
+        for (int i = 0; i < 4; i++) {
+            wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        }
+        assertFalse(wd.isFull());
+
+        wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        assertTrue(wd.isFull());
+    }
+
+    @Test
+    void atFullCapacity() {
+        //Burrow------------------------------------------------
+        for (int i = 0; i < 4; i++) {
+            b.addDenizen(new Rabbit(1, 1, 0, false, b));
+        }
+        assertFalse(b.atFullCapacity());
+
+        b.addDenizen(new Rabbit(1, 1, 0, false, b));
+        assertTrue(b.atFullCapacity());
+
+        //WolfDen------------------------------------------------
+        for (int i = 0; i < 4; i++) {
+            wd.addDenizen(new Wolf(1, 1, 0, false, wd));
+        }
+        assertFalse(wd.atFullCapacity());
+
+        wd.addDenizen(new Wolf(1, 1, 0, false, wd));
+        assertTrue(wd.atFullCapacity());
+    }
+
+    @Test
+    void reproductionAvailable() {
+        //Burrow------------------------------------------------
+        b.animalEntering(new Rabbit(1, 1, 2, false, b));
+        assertFalse(b.reproductionAvailable());
+
+        b.animalEntering(new Rabbit(1, 1, 2, false, b));
+        assertTrue(b.reproductionAvailable());
+        assertFalse(b.reproductionAvailable());
+
+        b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        assertFalse(b.reproductionAvailable());
+
+        b = new Burrow(5, 5, new Location(3, 3));
+        for (int i = 0; i < 5; i++ ) {
+            Rabbit rabbit = new Rabbit(1, 1, 2, false, b);
+            b.animalEntering(rabbit);
+            b.addDenizen(rabbit);
+        }
+        assertTrue(b.reproductionAvailable());
+
+        //WolfDen------------------------------------------------
+        wd.animalEntering(new Wolf(1, 1, 2, false, wd));
+        assertFalse(wd.reproductionAvailable());
+
+        wd.animalEntering(new Wolf(1, 1, 2, false, wd));
+        assertTrue(wd.reproductionAvailable());
+        assertFalse(wd.reproductionAvailable());
+
+        wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        assertFalse(wd.reproductionAvailable());
+
+        wd = new WolfDen(5, 5, new Location(2, 2));
+        for (int i = 0; i < 5; i++ ) {
+            Wolf wolf = new Wolf(1, 1, 2, false, wd);
+            wd.animalEntering(wolf);
+            wd.addDenizen(wolf);
+        }
+        assertFalse(wd.reproductionAvailable());
+    }
+
+    @Test
+    void animalAmount() {
+        //Burrow------------------------------------------------
+        assertEquals(0, b.animalAmount());
+
+        b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        assertEquals(1, b.animalAmount());
+
+        for (int i = 0; i < 4; i++) {
+            b.animalEntering(new Rabbit(1, 1, 0, false, b));
+        }
+        assertTrue(b.isFull());
+        assertEquals(5, b.animalAmount());
+
+        //WolfDen------------------------------------------------
+        assertEquals(0, wd.animalAmount());
+
+        wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        assertEquals(1, wd.animalAmount());
+
+        for (int i = 0; i < 4; i++) {
+            wd.animalEntering(new Wolf(1, 1, 0, false, wd));
+        }
+        assertTrue(wd.isFull());
+        assertEquals(5, wd.animalAmount());
+    }
+}
