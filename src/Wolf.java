@@ -32,9 +32,13 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
         pack.add(wolf);
     }
 
+    public boolean inPack(Wolf wolf) { return pack.contains(wolf); }
+
     public void removeFromPack(Wolf wolf) {
         pack.remove(wolf);
     }
+
+    public int packSize() { return pack.size(); }
 
     public Wolf createOffspring() {
         Wolf baby = new Wolf(5, 5, 0, true, den);
@@ -57,12 +61,15 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
         return !inDen && world.contains(this) ? world.getLocation(this) : den.denLocation();
     }
 
+    public WolfDen getDen() { return den; }
+
+    public boolean getInDen() { return inDen; }
+
     @Override
     public void act(World world) {
         super.act(world);
 
         if (world.isDay()) {
-            //leaves it's burrow if the rabbit is in one
             if (inDen) {
                 this.leaveDen(world);
                 if (inDen) return;
@@ -117,9 +124,9 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     private void nightLogic(World world) {
         if (!inDen && den != null) { //Pathfind towards Den
             moveTowards(world, den.denLocation());
-            Set<Location> surroundingTiles = world.getSurroundingTiles();
+            Set<Location> surroundingTiles = world.getSurroundingTiles(getLocation(world));
             for (Location location : surroundingTiles) {
-                if (world.getNonBlocking(location) == den) {
+                if (world.getNonBlocking(location) == den || world.getNonBlocking(getLocation(world)) == den) {
                     this.enterDen(world);
                     break;
                 }
@@ -137,10 +144,11 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
         }
     }
 
-    private double smallestDistanceToPack(World world) {
+    public double smallestDistanceToPack(World world) {
         double smallestDistance = Double.MAX_VALUE;
         Location ownLocation = getLocation(world);
         for (Wolf wolf : pack) {
+            if (wolf == this) continue;
             Location wolfLocation = wolf.getLocation(world);
             double distance = Math.sqrt(Math.pow((wolfLocation.getX() - ownLocation.getX()), 2) + Math.pow((wolfLocation.getY() - ownLocation.getY()), 2));
             if (distance < smallestDistance) {

@@ -52,7 +52,7 @@ public class InputHandler {
                 if (location == null) throw new RuntimeException("Spawn Location null");
 
                 spawnedObject = switch (keyValuePair[0].toLowerCase()) {
-                    case "grass" -> new Grass(r.nextInt(Grass.getMinHealth(), Grass.getMaxHealth()));
+                    case "grass" -> new Grass(r.nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), location);
                     case "rabbit" -> new Rabbit(5, 3, 2, false, null);
                     case "burrow" -> new Burrow(3, 5, location);
                     case "berrybush" -> new BerryBush(1);

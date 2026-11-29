@@ -8,10 +8,12 @@ import java.util.*;
 public class Grass extends Structure implements Actor, NonBlocking {
     private final static int minHealth = 2, maxHealth = 3;
     private final Random r;
+    private final Location location;
 
-    public Grass(int health) {
+    public Grass(int health, Location location) {
         super(health);
         r = new Random();
+        this.location = location;
         foodType = FoodType.plant;
     }
 
@@ -23,17 +25,17 @@ public class Grass extends Structure implements Actor, NonBlocking {
     public void act(World world) {
         if (r.nextDouble() > 0.025) return;
 
-        List<Location> surroundingTiles = new ArrayList<>(world.getSurroundingTiles());
+        List<Location> surroundingTiles = new ArrayList<>(world.getSurroundingTiles(location));
         List<Location> validLocations = new ArrayList<>();
-        for (Location location : surroundingTiles) {
-            if (!world.containsNonBlocking(location)) {
-                validLocations.add(location);
+        for (Location surroundingLocation : surroundingTiles) {
+            if (!world.containsNonBlocking(surroundingLocation)) {
+                validLocations.add(surroundingLocation);
             }
         }
         if (validLocations.isEmpty()) return;
 
         Location grassLocation = validLocations.get(r.nextInt(0, validLocations.size()));
-        Grass grass = new Grass(r.nextInt(minHealth, maxHealth));
+        Grass grass = new Grass(r.nextInt(minHealth, maxHealth), grassLocation);
         world.setTile(grassLocation, grass);
     }
 }

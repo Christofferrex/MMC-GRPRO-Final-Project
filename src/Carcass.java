@@ -47,7 +47,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     public void decompose(World world) {
         world.delete(this);
         if (world.getNonBlocking(world.getCurrentLocation()) != null) return;
-        Grass grass = new Grass(new Random().nextInt(Grass.getMinHealth(), Grass.getMaxHealth()));
+        Grass grass = new Grass(new Random().nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), world.getCurrentLocation());
         world.add(grass);
         world.setTile(world.getCurrentLocation(), grass);
     }
