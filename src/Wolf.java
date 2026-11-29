@@ -37,8 +37,9 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     }
 
     public Wolf createOffspring() {
-        Wolf baby = new Wolf(3, 5, 0, true, den);
-        for (Wolf wolf : pack) {
+        Wolf baby = new Wolf(5, 5, 0, true, den);
+        List<Wolf> cachedPack = new ArrayList<>(pack);
+        for (Wolf wolf : cachedPack) {
             wolf.addToPack(baby);
         }
         baby.setPack(pack);
@@ -73,6 +74,12 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
 
         if (!world.contains(this)) return;
 
+        //If night go to bed and fuck
+        if (world.isNight()) {
+            nightLogic(world);
+            return;
+        }
+
         //Attack foreign wolf if nearby
         if (inDen) return;
         Set<Location> neighboringTiles = world.getSurroundingTiles(getLocation(world));
@@ -95,12 +102,6 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
             return;
         }
 
-        //If night go to bed and fuck
-        if (world.isNight()) {
-            nightLogic(world);
-            return;
-        }
-
         //Random Movement
         randomMovement(world);
     }
@@ -116,12 +117,6 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     private void nightLogic(World world) {
         if (!inDen && den != null) { //Pathfind towards Den
             moveTowards(world, den.denLocation());
-        } else if (den == null) { //Find or create Den
-            searchForAndJoinDen();
-            if (den == null) this.digDen(world);
-        }
-
-        if (!inDen && den != null) {
             Set<Location> surroundingTiles = world.getSurroundingTiles();
             for (Location location : surroundingTiles) {
                 if (world.getNonBlocking(location) == den) {
@@ -129,7 +124,10 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
                     break;
                 }
             }
-        } else if (inDen) {
+        } else if (den == null) { //Find or create Den
+            searchForAndJoinDen();
+            if (den == null) this.digDen(world);
+        } else if (inDen) { //Reproduction
             if (den.reproductionAvailable()) {
                 Wolf baby = this.createOffspring();
                 world.add(baby);
@@ -158,6 +156,7 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
             if (wolf.den != null) {
                 den = wolf.den;
                 den.addDenizen(this);
+                return;
             }
         }
     }
@@ -166,7 +165,7 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
         Location currentLocation = world.getLocation(this);
         Object potentialObstacle = world.getNonBlocking(currentLocation);
         if (!(potentialObstacle instanceof WolfDen)) {
-            den = new WolfDen(3, 3, new Location(currentLocation.getX(), currentLocation.getY()));
+            den = new WolfDen(3, 8, new Location(currentLocation.getX(), currentLocation.getY()));
             den.addDenizen(this);
             if (potentialObstacle != null) world.delete(potentialObstacle);
             world.add(den);
