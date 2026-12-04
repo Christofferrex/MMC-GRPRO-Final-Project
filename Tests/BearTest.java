@@ -46,7 +46,7 @@ class BearTest {
 
     @Test
     void territory() {
-        //we will come back to this one
+        //we will come back to this one if at all
     }
 
     @Test
@@ -74,6 +74,9 @@ class BearTest {
 
     @Test
     void hunt() {
+        b.hunt(w);
+        assertEquals(1, r.getHealth());
+        w.move(r, new Location(15, 15));
         b.hunt(w);
         assertEquals(1, r.getHealth());
     }
