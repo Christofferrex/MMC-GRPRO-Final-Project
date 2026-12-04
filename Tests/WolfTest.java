@@ -66,14 +66,13 @@ class WolfTest {
     }
 
     @Test
-    void act() {
-        //Leaves den if inside of den and day
+    void leaveDenIfInside() {
+        //Leaves den during the day
         Wolf firstWolf = wolves.getFirst();
-        w.setDay();
         firstWolf.digDen(w);
         firstWolf.enterDen(w);
         assertTrue(firstWolf.getInDen());
-        firstWolf.act(w);
+        firstWolf.leaveDenIfInside(w);
         assertFalse(firstWolf.getInDen());
 
         //Leaves den if full
@@ -82,68 +81,32 @@ class WolfTest {
         for (int i = 0; i < firstWolf.getDen().capacity; i++) {
             firstWolf.getDen().addDenizen(wolves.get(1));
         }
-        firstWolf.act(w);
+        firstWolf.leaveDenIfInside(w);
         assertNull(firstWolf.getDen());
+    }
 
-        //Enters den at night
-        setUp();
-        firstWolf = wolves.getFirst();
-        w.setNight();
-        firstWolf.digDen(w);
-        assertFalse(firstWolf.getInDen());
-        firstWolf.act(w);
-        assertTrue(firstWolf.getInDen());
-
-        //Creates or joins den
-        setUp();
-        firstWolf = wolves.getFirst();
-        w.setNight();
-        assertNull(firstWolf.getDen());
-        firstWolf.act(w);
-        assertNotNull(firstWolf.getDen());
-        Wolf secondWolf = wolves.get(1);
-        assertNull(secondWolf.getDen());
-        secondWolf.act(w);
-        assertNotNull(secondWolf.getDen());
-
-        //Breeds at night if conditions met
-        setUp();
-        firstWolf = wolves.getFirst();
-        w.setNight();
-        firstWolf.digDen(w);
-        firstWolf.enterDen(w);
-        assertEquals(5, firstWolf.packSize());
-        firstWolf.act(w);
-        assertEquals(5, firstWolf.packSize());
-        secondWolf = wolves.get(1);
-        secondWolf.searchForAndJoinDen();
-        secondWolf.enterDen(w);
-        firstWolf.act(w);
-        assertEquals(6, firstWolf.packSize());
-
+    @Test
+    void attackOrEatNearby() {
         //Attacking only enemies
-        setUp();
-        firstWolf = wolves.getFirst();
-        w.setDay();
+        Wolf firstWolf = wolves.getFirst();
         w.move(firstWolf, new Location(0, 0));
         Wolf newWolf = new Wolf(1, 2, 0, false, null);
         w.add(newWolf);
         w.setTile(new Location(1, 0), newWolf);
         assertEquals(2, newWolf.health);
-        firstWolf.act(w);
+        firstWolf.attackOrEatNearby(w);
         assertEquals(1, newWolf.health);
         w.delete(newWolf);
-        secondWolf = wolves.get(1);
+        Wolf secondWolf = wolves.get(1);
         w.move(firstWolf, new Location(0, 0));
         w.move(secondWolf, new Location(1, 0));
         assertEquals(2, secondWolf.health);
-        firstWolf.act(w);
+        firstWolf.attackOrEatNearby(w);
         assertEquals(2, secondWolf.health);
 
         //Eating carcasses
         setUp();
         firstWolf = wolves.getFirst();
-        w.setDay();
         w.move(firstWolf, new Location(0, 0));
         Carcass carcass =  new Carcass(2, true);
         w.add(carcass);
@@ -151,24 +114,53 @@ class WolfTest {
         assertEquals(2, carcass.getHealth());
         assertFalse(firstWolf.hasEaten);
         assertEquals(2, firstWolf.health);
-        firstWolf.act(w);
+        firstWolf.attackOrEatNearby(w);
         assertEquals(1, carcass.getHealth());
         assertTrue(firstWolf.hasEaten);
         assertEquals(3, firstWolf.health);
+    }
 
+    @Test
+    void navigateToPack() {
         //Moving closer to pack if too far
-        setUp();
-        firstWolf = wolves.getFirst();
-        w.setDay();
+        Wolf firstWolf = wolves.getFirst();
         w.move(firstWolf, new Location(0, 0));
-        secondWolf = wolves.get(1);
+        Wolf secondWolf = wolves.get(1);
         w.move(secondWolf, new Location(3, 0));
         double smallestDistance1 = firstWolf.smallestDistanceToPack(w);
         assertTrue(smallestDistance1 > 2);
-        firstWolf.act(w);
+        firstWolf.navigateToPack(w);
         double smallestDistance2 = firstWolf.smallestDistanceToPack(w);
         assertTrue(smallestDistance1 > smallestDistance2);
     }
+
+    @Test
+    void enterNearbyDen() {
+        //Enters den at night
+        Wolf firstWolf = wolves.getFirst();
+        firstWolf.digDen(w);
+        assertFalse(firstWolf.getInDen());
+        firstWolf.enterNearbyDen(w);
+        assertTrue(firstWolf.getInDen());
+    }
+
+    @Test
+    void reproduceIfPossible() {
+        //Breeds at night if conditions met
+        Wolf firstWolf = wolves.getFirst();
+        w.setNight();
+        firstWolf.digDen(w);
+        firstWolf.enterDen(w);
+        assertEquals(5, firstWolf.packSize());
+        firstWolf.reproduceIfPossible(w);
+        assertEquals(5, firstWolf.packSize());
+        Wolf secondWolf = wolves.get(1);
+        secondWolf.searchForAndJoinDen();
+        secondWolf.enterDen(w);
+        firstWolf.reproduceIfPossible(w);
+        assertEquals(6, firstWolf.packSize());
+    }
+
 
     @Test
     void smallestDistanceToPack() {

@@ -24,7 +24,10 @@ public class Grass extends Structure implements Actor, NonBlocking {
     @Override
     public void act(World world) {
         if (r.nextDouble() > 0.025) return;
+        growGrass(world);
+    }
 
+    public void growGrass(World world) {
         List<Location> surroundingTiles = new ArrayList<>(world.getSurroundingTiles(location));
         List<Location> validLocations = new ArrayList<>();
         for (Location surroundingLocation : surroundingTiles) {

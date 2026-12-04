@@ -17,13 +17,14 @@ class BerryBushTest {
 
     @AfterEach
     void tearDown() {
+        w = null;
+        bb = null;
     }
 
     @Test
-    void act() {
-        for (int i = 0; i < 1000; i++) {
-            bb.act(w);
-        }
+    void makeBerriesAvailable() {
+        assertFalse(bb.isBerriesAvailable());
+        bb.makeBerriesAvailable();
         assertTrue(bb.isBerriesAvailable());
     }
 }

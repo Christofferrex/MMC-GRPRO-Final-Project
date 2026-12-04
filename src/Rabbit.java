@@ -33,13 +33,6 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         return !inBurrow && world.contains(this) ? world.getLocation(this) : burrow.denLocation();
     }
 
-    public void act(World world) {
-        super.act(world);
-        if (dead) return;
-        if (world.isDay()) dayLogic(world);
-        else if (world.isNight()) nightLogic(world);
-    }
-
     @Override
     public DisplayInformation getInformation() {
         if (age >= 2) {
@@ -48,18 +41,13 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         return new DisplayInformation(Color.blue, "rabbit-small");
     }
 
-    private void dayLogic(World world) {
+    public void dayLogic(World world) {
         //leaves it's burrow if the rabbit is in one
-        if (inBurrow) {
-            this.leaveBurrow(world);
-            if (inBurrow) return;
-            if (!burrow.isDenizen(this)) {
-                burrow = null;
-            }
-        }
+        leaveDenIfInside(world);
 
         //Ensures rabbit is in the world
         if (!world.contains(this)) return;
+        if (inBurrow) return;
 
         for (int currentEnergy = energy == 0 ? 1 : energy; currentEnergy > 0; currentEnergy--) {
             boolean ate = false;
@@ -68,7 +56,17 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         }
     }
 
-    private void nightLogic(World world) {
+    public void leaveDenIfInside(World world) {
+        if (inBurrow) {
+            this.leaveBurrow(world);
+            if (inBurrow) return;
+            if (!burrow.isDenizen(this)) {
+                burrow = null;
+            }
+        }
+    }
+
+    public void nightLogic(World world) {
         if (!inBurrow && burrow != null) { //Pathfind towards Burrow
             moveTowards(world, burrow.denLocation());
         } else if (burrow == null) { //Find or create Burrow
@@ -76,22 +74,30 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
             if (burrow == null) this.digBurrow(world);
         }
 
-        //enters a burrow if the rabbit is on top of one and its night
+        //enters a burrow if the rabbit is on top of, or next to, one and its night
         if (!inBurrow && burrow != null) {
-            Set<Location> surroundingTiles = world.getSurroundingTiles();
-            for (Location location : surroundingTiles) {
-                if (world.getNonBlocking(location) == burrow) {
-                    this.enterBurrow(world);
-                    break;
-                }
-            }
+            enterNearbyDen(world);
         } else if (inBurrow) { //Rabbit breeds in Burrow
-            if (burrow.reproductionAvailable()) {
-                Rabbit baby = this.createOffspring();
-                world.add(baby);
-                burrow.addDenizen(baby);
-                burrow.animalEntering(baby);
+            reproduceIfPossible(world);
+        }
+    }
+
+    public void enterNearbyDen(World world) {
+        Set<Location> surroundingTiles = world.getSurroundingTiles(getLocation(world));
+        for (Location location : surroundingTiles) {
+            if (world.getNonBlocking(location) == burrow || world.getNonBlocking(getLocation(world)) == burrow) {
+                this.enterBurrow(world);
+                break;
             }
+        }
+    }
+
+    public void reproduceIfPossible(World world) {
+        if (burrow.reproductionAvailable()) {
+            Rabbit baby = this.createOffspring();
+            world.add(baby);
+            burrow.addDenizen(baby);
+            burrow.animalEntering(baby);
         }
     }
 

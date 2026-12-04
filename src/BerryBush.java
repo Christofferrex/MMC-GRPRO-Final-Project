@@ -32,10 +32,14 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
     @Override
     public void act(World world) {
         if (r.nextDouble() > 0.01) return;
+        makeBerriesAvailable();
+    }
+
+    public void makeBerriesAvailable() {
         berriesAvailable = true;
     }
 
-    public void setBerriesAvailable() {
+    public void resetBerriesAvailable() {
         berriesAvailable = false;
     }
 

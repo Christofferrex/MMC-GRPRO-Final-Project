@@ -27,10 +27,8 @@ class GrassTest {
     }
 
     @Test
-    void act() {
-        for (int i = 0; i < 1000; i++) {
-            g.act(w);
-        }
+    void growGrass() {
+        g.growGrass(w);
         Set<Location> surroundingTiles = w.getSurroundingTiles(new Location(1,1));
         for (Location location : surroundingTiles) {
             if (w.getTile(location) != null) {
