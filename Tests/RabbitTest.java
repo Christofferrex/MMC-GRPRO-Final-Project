@@ -21,6 +21,8 @@ class RabbitTest {
 
     @AfterEach
     void tearDown() {
+        w = null;
+        r = null;
     }
 
     @Test

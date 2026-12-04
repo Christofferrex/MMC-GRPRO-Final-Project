@@ -33,10 +33,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
 
     public void act(World world) {
         super.act(world);
-        if(dead) return;
-        if(world.isDay()) dayLogic(world);
         isSleeping(world);
-
     }
 
     public void dayLogic(World world){
@@ -51,6 +48,8 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
             }
         }
     }
+
+    public void nightLogic(World world) {}
 
     @Override
     protected void randomMovement(World world){
@@ -71,7 +70,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
                 return true;
             }else if(world.getTile(neighbour) instanceof BerryBush berryBush && berryBush.isBerriesAvailable()){
                 this.eat();
-                berryBush.setBerriesAvailable();
+                berryBush.resetBerriesAvailable();
                 return true;
             }
         }

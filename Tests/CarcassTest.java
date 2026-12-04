@@ -23,6 +23,9 @@ class CarcassTest {
 
     @AfterEach
     void tearDown() {
+        w = null;
+        c = null;
+        l = null;
     }
 
     @Test

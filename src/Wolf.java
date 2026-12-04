@@ -66,29 +66,35 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     public boolean getInDen() { return inDen; }
 
     @Override
-    public void act(World world) {
-        super.act(world);
+    public DisplayInformation getInformation() {
+        if (age >= 2) {
+            return new DisplayInformation(Color.red, "wolf");
+        }
+        return new DisplayInformation(Color.red, "wolf-small");
+    }
 
-        if (world.isDay()) {
-            if (inDen) {
-                this.leaveDen(world);
-                if (inDen) return;
-                if (!den.isDenizen(this)) {
-                    den = null;
-                }
+    public void dayLogic(World world) {
+        leaveDenIfInside(world);
+        if (!world.contains(this)) return;
+        if (inDen) return;
+
+        attackOrEatNearby(world);
+
+        if (navigateToPack(world)) return;
+        randomMovement(world);
+    }
+
+    public void leaveDenIfInside(World world) {
+        if (inDen) {
+            this.leaveDen(world);
+            if (inDen) return;
+            if (!den.isDenizen(this)) {
+                den = null;
             }
         }
+    }
 
-        if (!world.contains(this)) return;
-
-        //If night go to bed and fuck
-        if (world.isNight()) {
-            nightLogic(world);
-            return;
-        }
-
-        //Attack foreign wolf if nearby
-        if (inDen) return;
+    public void attackOrEatNearby(World world) {
         Set<Location> neighboringTiles = world.getSurroundingTiles(getLocation(world));
         for (Location location : neighboringTiles) {
             Object potentialOpponent = world.getTile(location);
@@ -102,45 +108,45 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
                 return;
             }
         }
+    }
 
-        //Pathfind towards other wolf
+    public boolean navigateToPack(World world) {
         if (smallestDistanceToPack(world) > 2) {
             moveTowards(world, closestPackmate.getLocation(world));
-            return;
+            return true;
         }
-
-        //Random Movement
-        randomMovement(world);
+        return false;
     }
 
-    @Override
-    public DisplayInformation getInformation() {
-        if (age >= 2) {
-            return new DisplayInformation(Color.red, "wolf");
-        }
-        return new DisplayInformation(Color.red, "wolf-small");
-    }
-
-    private void nightLogic(World world) {
+    public void nightLogic(World world) {
         if (!inDen && den != null) { //Pathfind towards Den
             moveTowards(world, den.denLocation());
-            Set<Location> surroundingTiles = world.getSurroundingTiles(getLocation(world));
-            for (Location location : surroundingTiles) {
-                if (world.getNonBlocking(location) == den || world.getNonBlocking(getLocation(world)) == den) {
-                    this.enterDen(world);
-                    break;
-                }
-            }
+            enterNearbyDen(world);
         } else if (den == null) { //Find or create Den
             searchForAndJoinDen();
             if (den == null) this.digDen(world);
-        } else if (inDen) { //Reproduction
-            if (den.reproductionAvailable()) {
-                Wolf baby = this.createOffspring();
-                world.add(baby);
-                den.addDenizen(baby);
-                den.animalEntering(baby);
+        } else { //Reproduction
+            reproduceIfPossible(world);
+        }
+    }
+
+    public void enterNearbyDen(World world) {
+        moveTowards(world, den.denLocation());
+        Set<Location> surroundingTiles = world.getSurroundingTiles(getLocation(world));
+        for (Location location : surroundingTiles) {
+            if (world.getNonBlocking(location) == den || world.getNonBlocking(getLocation(world)) == den) {
+                this.enterDen(world);
+                break;
             }
+        }
+    }
+
+    public void reproduceIfPossible(World world) {
+        if (den.reproductionAvailable()) {
+            Wolf baby = this.createOffspring();
+            world.add(baby);
+            den.addDenizen(baby);
+            den.animalEntering(baby);
         }
     }
 

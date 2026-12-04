@@ -101,7 +101,15 @@ public abstract class Animal implements Actor {
                 world.setTile(animalLocation, carcass);
             }
         }
+
+        if (dead) return;
+        if (world.isDay()) dayLogic(world);
+        if (world.isNight()) nightLogic(world);
     }
+
+    public abstract void dayLogic(World world);
+
+    public abstract void nightLogic(World world);
 
     //taking damage
     public void takeDamage(int damage) {
@@ -116,7 +124,7 @@ public abstract class Animal implements Actor {
         return reproducedTonight;
     }
 
-    protected void moveTowards(World world, Location targetLocation) {
+    public void moveTowards(World world, Location targetLocation) {
         Location direction = pathfindToLocation(world, targetLocation);
         Object potentialObstacle = world.getTile(direction);
         if (potentialObstacle == null || potentialObstacle instanceof NonBlocking) {
@@ -124,7 +132,7 @@ public abstract class Animal implements Actor {
         }
     }
 
-    protected Location pathfindToLocation(World world, Location targetLocation) {
+    public Location pathfindToLocation(World world, Location targetLocation) {
         Location currentLocation = getLocation(world);
         int xDiff = targetLocation.getX() - currentLocation.getX();
         int yDiff = targetLocation.getY() - currentLocation.getY();
