@@ -63,16 +63,23 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     }
 
     public boolean findAndEatFood(World world, Set<Location> neighbours){
+        Carcass c = null;
+        BerryBush bb = null;
         for(Location neighbour : neighbours){
-            if(world.getTile(neighbour) instanceof Carcass carcass){
-                this.eat();
-                carcass.damageStructure(1, world);
-                return true;
-            }else if(world.getTile(neighbour) instanceof BerryBush berryBush && berryBush.isBerriesAvailable()){
-                this.eat();
-                berryBush.resetBerriesAvailable();
-                return true;
+            if(c == null && world.getTile(neighbour) instanceof Carcass carcass){
+                c = carcass;
+            }else if(bb == null && world.getTile(neighbour) instanceof BerryBush berryBush && berryBush.isBerriesAvailable()){
+                bb = berryBush;
             }
+        }
+        if(c != null){
+            this.eat();
+            c.damageStructure(1, world);
+            return true;
+        }else if(bb != null){
+            this.eat();
+            bb.resetBerriesAvailable();
+            return true;
         }
         return false;
     }
@@ -89,8 +96,9 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
 
     public void hunt(World world) {
         moveTowards(world, preyLocation);
-        for (Location neighbour : world.getSurroundingTiles()) {
-            if (world.getTile(neighbour) instanceof Animal prey && prey != this) {
+        Location bearLocation = this.getLocation(world);
+        if(Math.abs(bearLocation.getX() - preyLocation.getX()) < 2 && Math.abs(bearLocation.getY() - preyLocation.getY()) < 2){
+            if (world.getTile(preyLocation) instanceof Animal prey && prey != this) {
                 prey.takeDamage(strength);
             }
         }

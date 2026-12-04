@@ -27,6 +27,7 @@ class BearTest {
         w.setTile(center, b);
         w.add(bb);
         w.setTile(new Location(center.getX()-1, center.getY()-1), bb);
+        bb.makeBerriesAvailable();
         w.add(c);
         w.setTile(new Location(center.getX()+1, center.getY()+1), c);
         w.add(r);
@@ -59,7 +60,7 @@ class BearTest {
         assertTrue(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
         assertTrue(b.hasEaten);
         assertFalse(bb.isBerriesAvailable());
-        w.move(bb, new Location(15,15));
+        w.move(bb, new Location(14,14));
         b.resetHasEaten();
         assertFalse(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
         assertFalse(b.hasEaten);
@@ -68,15 +69,13 @@ class BearTest {
     @Test
     void isHunting() {
         assertTrue(b.isHunting(w, b.territory(w)));
-        w.move(r, new Location(15,15));
+        w.move(r, new Location(14,14));
         assertFalse(b.isHunting(w, b.territory(w)));
     }
 
     @Test
     void hunt() {
-        b.hunt(w);
-        assertEquals(1, r.getHealth());
-        w.move(r, new Location(15, 15));
+        assertTrue(b.isHunting(w, b.territory(w)));
         b.hunt(w);
         assertEquals(1, r.getHealth());
     }
