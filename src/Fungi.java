@@ -10,11 +10,11 @@ import java.util.Random;
 import java.util.Set;
 
 public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvider {
-    private Object host;
-    private Location location;
-    private int health;
-    private int timeInWorld;
-    private boolean largeFungi;
+    protected Object host;
+    protected Location location;
+    protected int health;
+    protected int timeInWorld;
+    protected boolean largeFungi;
 
     public Fungi(Location location, int health, World world) {
         this.location = location;

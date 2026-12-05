@@ -76,6 +76,14 @@ public abstract class Animal implements Actor {
         hasEaten = false;
     }
 
+    public boolean hasCordyceps() {
+        return cordyceps != null;
+    }
+
+    public void setCordyceps(Cordyceps newCordyceps) {
+        cordyceps = newCordyceps;
+    }
+
     protected void randomMovement(World world) {
         Set<Location> neighbours = world.getEmptySurroundingTiles(getLocation(world));
         List<Location> listOfNeighbours = new ArrayList<>(neighbours);
@@ -108,6 +116,7 @@ public abstract class Animal implements Actor {
         if (dead) return;
         if (world.isDay()) dayLogic(world);
         if (world.isNight()) nightLogic(world);
+
     }
 
     public abstract void dayLogic(World world);
