@@ -18,7 +18,7 @@ class WolfTest {
         w = new World(20);
         wolves = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            wolves.add(new Wolf(1, 2, 2, false, null));
+            wolves.add(new Wolf(1, 2, 2, null, false, null));
         }
 
         for (int i = 0; i < 5; i++) {
@@ -90,7 +90,7 @@ class WolfTest {
         //Attacking only enemies
         Wolf firstWolf = wolves.getFirst();
         w.move(firstWolf, new Location(0, 0));
-        Wolf newWolf = new Wolf(1, 2, 0, false, null);
+        Wolf newWolf = new Wolf(1, 2, 0, null, false, null);
         w.add(newWolf);
         w.setTile(new Location(1, 0), newWolf);
         assertEquals(2, newWolf.health);
@@ -108,7 +108,7 @@ class WolfTest {
         setUp();
         firstWolf = wolves.getFirst();
         w.move(firstWolf, new Location(0, 0));
-        Carcass carcass =  new Carcass(2, true);
+        Carcass carcass =  new Carcass(2, true, null);
         w.add(carcass);
         w.setTile(new Location(1, 0), carcass);
         assertEquals(2, carcass.getHealth());

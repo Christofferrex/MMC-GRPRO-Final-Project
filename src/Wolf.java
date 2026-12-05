@@ -14,8 +14,8 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     private boolean inDen;
     private Wolf closestPackmate;
 
-    public Wolf(int energy, int health, int age, boolean inDen, WolfDen den) {
-        super(energy, health, age);
+    public Wolf(int energy, int health, int age, Cordyceps cordyceps, boolean inDen, WolfDen den) {
+        super(energy, health, age, cordyceps);
         this.pack = new ArrayList<>();
         this.den = den;
         this.inDen = inDen;
@@ -41,7 +41,7 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     public int packSize() { return pack.size(); }
 
     public Wolf createOffspring() {
-        Wolf baby = new Wolf(5, 5, 0, true, den);
+        Wolf baby = new Wolf(5, 5, 0, null,true, den);
         List<Wolf> cachedPack = new ArrayList<>(pack);
         for (Wolf wolf : cachedPack) {
             wolf.addToPack(baby);
@@ -68,7 +68,13 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     @Override
     public DisplayInformation getInformation() {
         if (age >= 2) {
+            if (cordyceps != null) {
+                return new DisplayInformation(Color.red, "wolf-fungi");
+            }
             return new DisplayInformation(Color.red, "wolf");
+        }
+        if (cordyceps != null) {
+            return new DisplayInformation(Color.red, "wolf-fungi-small");
         }
         return new DisplayInformation(Color.red, "wolf-small");
     }
@@ -111,7 +117,7 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     }
 
     public boolean navigateToPack(World world) {
-        if (smallestDistanceToPack(world) > 2) {
+        if (packSize() > 1 && smallestDistanceToPack(world) > 2) {
             moveTowards(world, closestPackmate.getLocation(world));
             return true;
         }

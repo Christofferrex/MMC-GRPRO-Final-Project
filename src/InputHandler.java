@@ -3,10 +3,7 @@ import itumulator.world.World;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Scanner;
+import java.util.*;
 
 public class InputHandler {
     private final int worldSize;
@@ -28,20 +25,42 @@ public class InputHandler {
 
     public void spawnObjects(World w) {
         while(scanner.hasNextLine()) {
-            String[] keyValuePair = scanner.nextLine().split(" ");
-            String[] spawnInterval = keyValuePair[1].split("-");
+            String[] keyValuePair = scanner.nextLine().toLowerCase().split(" ");
+
+            boolean makeFungi = false;
+            boolean makeCordyceps = false;
+            int typeIndex = 0;
+            int amountIndex = 1;
+            int territoryIndex = 2;
+
+            if (Objects.equals(keyValuePair[1], "fungi")) {
+                makeFungi = true;
+                amountIndex = 2;
+                territoryIndex = 3;
+            }
+            else if (Objects.equals(keyValuePair[0], "cordyceps")) {
+                makeCordyceps = true;
+                typeIndex = 1;
+                amountIndex = 2;
+                territoryIndex = 3;
+            }
+
+            String[] spawnInterval = keyValuePair[amountIndex].split("-");
             Location territoryCenter = null;
             int loopAmount;
 
-            if (keyValuePair.length > 2) {
-                territoryCenter = new Location(Integer.parseInt(keyValuePair[2].substring(1,2)), Integer.parseInt(keyValuePair[2].substring(3,4)));
+            if (keyValuePair.length - 1 == territoryIndex && Objects.equals(keyValuePair[territoryIndex].substring(0, 1), "(")) {
+                String[] coordinates = keyValuePair[territoryIndex].split(",");
+                int x = Integer.parseInt(coordinates[0].substring(1));
+                int y = Integer.parseInt(coordinates[1].substring(0, coordinates[1].length() - 1));
+                territoryCenter = new Location(x, y);
             }
 
             if (spawnInterval.length > 1) {
                 loopAmount = r.nextInt(Integer.parseInt(spawnInterval[0]), Integer.parseInt(spawnInterval[1]) + 1);
             }
             else {
-                loopAmount = Integer.parseInt(keyValuePair[1]);
+                loopAmount = Integer.parseInt(keyValuePair[amountIndex]);
             }
 
             List<Wolf> cachedWolfPack = new ArrayList<>();
@@ -51,18 +70,24 @@ public class InputHandler {
                 Location location = getRandomEmptyLocation(w);
                 if (location == null) throw new RuntimeException("Spawn Location null");
 
-                spawnedObject = switch (keyValuePair[0].toLowerCase()) {
+                Fungi fungi = makeFungi ? new Fungi(location, 4, w) : null;
+                Cordyceps cordyceps = makeCordyceps ? new Cordyceps(location, 4, w) : null;
+
+                spawnedObject = switch (keyValuePair[typeIndex]) {
                     case "grass" -> new Grass(r.nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), location);
-                    case "rabbit" -> new Rabbit(5, 3, 2, false, null);
+                    case "rabbit" -> new Rabbit(5, 3, 2, cordyceps, false, null);
                     case "burrow" -> new Burrow(3, 5, location);
                     case "berrybush" -> new BerryBush(1);
-                    case "carcass" -> new Carcass(3,false);
-                    case "largecarcass" -> new Carcass(6, true);
-                    case "bear" -> new Bear(3, 10, 3, territoryCenter == null ? location : territoryCenter);
-                    case "wolf" -> new Wolf(3, 5, 2, false, null);
+                    case "berry" -> new BerryBush(1);
+                    case "carcass" -> new Carcass(3,false, fungi);
+                    case "largecarcass" -> new Carcass(6, true, fungi);
+                    case "bear" -> new Bear(3, 10, 3, cordyceps, territoryCenter == null ? location : territoryCenter);
+                    case "wolf" -> new Wolf(3, 5, 2, cordyceps, false, null);
                     default -> null;
                 };
 
+                if (fungi != null) fungi.setHost(spawnedObject);
+                if (cordyceps != null) cordyceps.setHost(spawnedObject);
                 if (spawnedObject instanceof Wolf) cachedWolfPack.add((Wolf)spawnedObject);
 
                 w.setTile(territoryCenter == null ? location : territoryCenter, spawnedObject);

@@ -15,14 +15,17 @@ public abstract class Animal implements Actor {
     protected boolean dead = false;
     protected boolean reproducedTonight = false;
 
+    protected Cordyceps cordyceps;
+
     //constructor
-    Animal(int energy, int health, int age) {
+    Animal(int energy, int health, int age, Cordyceps cordyceps) {
         this.energy = energy;
         this.health = health;
         this.age = age;
         timeInWorld = 0;
         foodType = new ArrayList<>();
         r = new Random();
+        this.cordyceps = cordyceps;
     }
 
     //abstract method for breeding
@@ -96,7 +99,7 @@ public abstract class Animal implements Actor {
             world.delete(this);
 
             if (world.isTileEmpty(animalLocation)) {
-                Carcass carcass = new Carcass(largeAnimal ? 5 : 3, largeAnimal);
+                Carcass carcass = new Carcass(largeAnimal ? 5 : 3, largeAnimal, null);
                 world.add(carcass);
                 world.setTile(animalLocation, carcass);
             }

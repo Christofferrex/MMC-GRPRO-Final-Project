@@ -10,10 +10,14 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     private final boolean isLarge;
     private int timeInWorld = 0;
     private int allowedTimeInWorld = 20;
+    private Random r;
+    private Fungi fungi;
 
-    Carcass(int health, boolean isLarge) {
+    Carcass(int health, boolean isLarge, Fungi fungi) {
         super(health);
         this.isLarge = isLarge;
+        this.fungi = fungi;
+        r = new Random();
         foodType = FoodType.meat;
         if (isLarge) {
             allowedTimeInWorld = 40;
@@ -40,15 +44,24 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     public void act(World world) {
         timeInWorld++;
         if (timeInWorld >= allowedTimeInWorld) {
-                this.decompose(world);
+            this.decompose(world);
+        }
+        if (fungi == null && r.nextDouble() <= 0.05) {
+            setFungi(new Fungi(world.getLocation(this), 4, world));
+            fungi.setHost(this);
         }
     }
 
     public void decompose(World world) {
+        health = 0;
         world.delete(this);
-        if (world.getNonBlocking(world.getCurrentLocation()) != null) return;
-        Grass grass = new Grass(new Random().nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), world.getCurrentLocation());
-        world.add(grass);
-        world.setTile(world.getCurrentLocation(), grass);
+    }
+
+    public void setFungi(Fungi newFungi) {
+        fungi = newFungi;
+    }
+
+    public boolean hasFungi() {
+        return fungi != null;
     }
 }

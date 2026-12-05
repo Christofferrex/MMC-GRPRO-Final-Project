@@ -13,8 +13,8 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     private boolean sleeping;
     private Location preyLocation;
 
-    Bear(int energy, int health, int age, Location territoryCenter){
-        super(energy, health, age);
+    Bear(int energy, int health, int age, Cordyceps cordyceps, Location territoryCenter){
+        super(energy, health, age, cordyceps);
         foodType.add(FoodType.meat);
         foodType.add(FoodType.plant);
         strength = 2;
@@ -124,10 +124,26 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     @Override
     public DisplayInformation getInformation() {
         if(age >= 3) {
-            if(sleeping){ return new DisplayInformation(Color.red, "bear-sleeping");}
+            if(sleeping) {
+                if (cordyceps != null) {
+                    return new DisplayInformation(Color.red, "bear-fungi-sleeping");
+                }
+                return new DisplayInformation(Color.red, "bear-sleeping");
+            }
+            if (cordyceps != null) {
+                return new DisplayInformation(Color.red, "bear-fungi");
+            }
             return new DisplayInformation(Color.red, "bear");
         }
-        if(sleeping){ return new DisplayInformation(Color.red, "bear-small-sleeping");}
+        if(sleeping) {
+            if (cordyceps != null) {
+                return new DisplayInformation(Color.red, "bear-fungi-small-sleeping");
+            }
+            return new DisplayInformation(Color.red, "bear-small-sleeping");
+        }
+        if (cordyceps != null) {
+            return new DisplayInformation(Color.red, "bear-fungi-small");
+        }
         return new DisplayInformation(Color.red, "bear-small");
     }
 

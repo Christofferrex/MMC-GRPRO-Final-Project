@@ -15,7 +15,7 @@ class AnimalTest {
     @BeforeEach
     void setUp() {
         w = new World(5);
-        a = new Animal(3,3,0) {
+        a = new Animal(3,3,0, null) {
             @Override
             public Object createOffspring() {
                 return null;

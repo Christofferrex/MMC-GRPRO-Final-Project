@@ -19,10 +19,10 @@ class BearTest {
     void setUp() {
         center = new Location(5, 5);
         w = new World(15);
-        b = new Bear(5, 10, 0, center);
+        b = new Bear(5, 10, 0, null, center);
         bb = new BerryBush(1);
-        c = new Carcass(5, true);
-        r = new Rabbit(5, 3, 2, false, null);
+        c = new Carcass(5, true, null);
+        r = new Rabbit(5, 3, 2, null, false, null);
         w.add(b);
         w.setTile(center, b);
         w.add(bb);

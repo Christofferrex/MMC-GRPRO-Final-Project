@@ -10,8 +10,8 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     private boolean inBurrow;
     private Burrow burrow;
 
-    Rabbit(int energy, int health, int age, boolean inBurrow, Burrow burrow) {
-        super(energy, health, age);
+    Rabbit(int energy, int health, int age, Cordyceps cordyceps, boolean inBurrow, Burrow burrow) {
+        super(energy, health, age, cordyceps);
         this.inBurrow = inBurrow;
         this.burrow = burrow;
         foodType.add(FoodType.plant);
@@ -19,7 +19,7 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     }
 
     public Rabbit createOffspring() {
-        return new Rabbit(5, 3, 0, true, burrow);
+        return new Rabbit(5, 3, 0, null, true, burrow);
     }
 
     public void onAnimalDeath(World world) {
@@ -36,7 +36,13 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     @Override
     public DisplayInformation getInformation() {
         if (age >= 2) {
+            if (cordyceps != null) {
+                return new DisplayInformation(Color.red, "rabbit-large-fungi");
+            }
             return new DisplayInformation(Color.blue, "rabbit-large");
+        }
+        if (cordyceps != null) {
+            return new DisplayInformation(Color.red, "rabbit-fungi-small");
         }
         return new DisplayInformation(Color.blue, "rabbit-small");
     }

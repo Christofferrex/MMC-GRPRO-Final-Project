@@ -14,7 +14,7 @@ class CarcassTest {
     @BeforeEach
     void setUp() {
         w = new World(5);
-        c = new Carcass(3,false);
+        c = new Carcass(3,false, null);
         l = new Location(0,0);
         w.add(c);
         w.setTile(l,c);

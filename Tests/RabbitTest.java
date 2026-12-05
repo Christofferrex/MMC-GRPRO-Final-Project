@@ -13,7 +13,7 @@ class RabbitTest {
     @BeforeEach
     void setUp() {
         w = new World(5);
-        r = new Rabbit(3,3,0,false,null);
+        r = new Rabbit(3,3,0,null,false,null);
         Location l = new Location(0,0);
         w.add(r);
         w.setTile(l,r);
