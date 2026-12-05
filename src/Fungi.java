@@ -46,6 +46,18 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
         spread(world);
     }
 
+    public int getHealth() {
+        return health;
+    }
+
+    public Object getHost() {
+        return host;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
     @Override
     public DisplayInformation getInformation() {
         if (largeFungi) {

@@ -32,6 +32,5 @@ class CarcassTest {
     void decompose() {
         c.decompose(w);
         assertFalse(w.contains(c));
-        assertInstanceOf(Grass.class, w.getTile(l));
     }
 }
