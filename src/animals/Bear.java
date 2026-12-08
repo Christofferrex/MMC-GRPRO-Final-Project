@@ -1,7 +1,13 @@
+package animals;
+
+import abstractObjects.Animal;
+import enums.FoodType;
+import fungi.Cordyceps;
 import itumulator.world.*;
-import itumulator.simulator.*;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
+import structures.food.BerryBush;
+import structures.food.Carcass;
 
 import java.util.*;
 import java.util.List;
@@ -13,7 +19,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     private boolean sleeping;
     private Location preyLocation;
 
-    Bear(int energy, int health, int age, Cordyceps cordyceps, Location territoryCenter){
+    public Bear(int energy, int health, int age, Cordyceps cordyceps, Location territoryCenter){
         super(energy, health, age, cordyceps);
         foodType.add(FoodType.meat);
         foodType.add(FoodType.plant);
@@ -149,10 +155,6 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
 
     public Bear createOffspring(){
         return null; //will be changed if going in rut gets added, should be easy enough to change the methods that would need changing
-    }
-
-    public void onAnimalDeath(World world) {
-
     }
 
     public Location getLocation(World world) {

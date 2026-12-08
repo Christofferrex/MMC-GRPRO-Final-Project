@@ -1,8 +1,12 @@
+import animals.Rabbit;
+import animals.Wolf;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.dens.Burrow;
+import structures.dens.WolfDen;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +37,7 @@ class DenTest {
 
     @Test
     void animalInDen() {
-        //Burrow------------------------------------------------
+        //structures.dens.Burrow------------------------------------------------
         Rabbit r1 = new Rabbit(1, 1, 0, null, false, b);
         Rabbit r2 = new Rabbit(1, 1, 0, null, false, b);
 
@@ -41,7 +45,7 @@ class DenTest {
         assertTrue(b.animalInDen(r1));
         assertFalse(b.animalInDen(r2));
 
-        //WolfDen------------------------------------------------
+        //structures.dens.WolfDen------------------------------------------------
         Wolf w1 = new Wolf(1, 1, 0, null, false, wd);
         Wolf w2 = new Wolf(1, 1, 0, null, false, wd);
 
@@ -52,7 +56,7 @@ class DenTest {
 
     @Test
     void isFull() {
-        //Burrow------------------------------------------------
+        //structures.dens.Burrow------------------------------------------------
         for (int i = 0; i < 4; i++) {
             b.animalEntering(new Rabbit(1, 1, 0, null, false, b));
         }
@@ -61,7 +65,7 @@ class DenTest {
         b.animalEntering(new Rabbit(1, 1, 0, null, false, b));
         assertTrue(b.isFull());
 
-        //WolfDen------------------------------------------------
+        //structures.dens.WolfDen------------------------------------------------
         for (int i = 0; i < 4; i++) {
             wd.animalEntering(new Wolf(1, 1, 0, null, false, wd));
         }
@@ -73,7 +77,7 @@ class DenTest {
 
     @Test
     void atFullCapacity() {
-        //Burrow------------------------------------------------
+        //structures.dens.Burrow------------------------------------------------
         for (int i = 0; i < 4; i++) {
             b.addDenizen(new Rabbit(1, 1, 0, null, false, b));
         }
@@ -82,7 +86,7 @@ class DenTest {
         b.addDenizen(new Rabbit(1, 1, 0, null,false, b));
         assertTrue(b.atFullCapacity());
 
-        //WolfDen------------------------------------------------
+        //structures.dens.WolfDen------------------------------------------------
         for (int i = 0; i < 4; i++) {
             wd.addDenizen(new Wolf(1, 1, 0, null, false, wd));
         }
@@ -94,7 +98,7 @@ class DenTest {
 
     @Test
     void reproductionAvailable() {
-        //Burrow------------------------------------------------
+        //structures.dens.Burrow------------------------------------------------
         b.animalEntering(new Rabbit(1, 1, 2, null,false, b));
         assertFalse(b.reproductionAvailable());
 
@@ -114,7 +118,7 @@ class DenTest {
         }
         assertTrue(b.reproductionAvailable());
 
-        //WolfDen------------------------------------------------
+        //structures.dens.WolfDen------------------------------------------------
         wd.animalEntering(new Wolf(1, 1, 2, null,false, wd));
         assertFalse(wd.reproductionAvailable());
 
@@ -137,7 +141,7 @@ class DenTest {
 
     @Test
     void animalAmount() {
-        //Burrow------------------------------------------------
+        //structures.dens.Burrow------------------------------------------------
         assertEquals(0, b.animalAmount());
 
         b.animalEntering(new Rabbit(1, 1, 0, null,false, b));
@@ -149,7 +153,7 @@ class DenTest {
         assertTrue(b.isFull());
         assertEquals(5, b.animalAmount());
 
-        //WolfDen------------------------------------------------
+        //structures.dens.WolfDen------------------------------------------------
         assertEquals(0, wd.animalAmount());
 
         wd.animalEntering(new Wolf(1, 1, 0, null,false, wd));

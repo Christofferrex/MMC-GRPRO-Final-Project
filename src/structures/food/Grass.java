@@ -1,3 +1,7 @@
+package structures.food;
+
+import abstractObjects.Structure;
+import enums.FoodType;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;

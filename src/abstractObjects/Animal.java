@@ -1,5 +1,11 @@
+package abstractObjects;
+
+import enums.FoodType;
+import fungi.Cordyceps;
 import itumulator.simulator.*;
 import itumulator.world.*;
+import structures.food.Carcass;
+
 import java.util.*;
 
 public abstract class Animal implements Actor {
@@ -18,7 +24,7 @@ public abstract class Animal implements Actor {
     protected Cordyceps cordyceps;
 
     //constructor
-    Animal(int energy, int health, int age, Cordyceps cordyceps) {
+    public Animal(int energy, int health, int age, Cordyceps cordyceps) {
         this.energy = energy;
         this.health = health;
         this.age = age;
@@ -31,7 +37,18 @@ public abstract class Animal implements Actor {
     //abstract method for breeding
     public abstract Object createOffspring();
 
-    public abstract void onAnimalDeath(World world);
+    public void onAnimalDeath(World world) {
+        dead = true;
+
+        Location animalLocation = getLocation(world);
+        world.delete(this);
+
+        if (world.isTileEmpty(animalLocation)) {
+            Carcass carcass = new Carcass(largeAnimal ? 5 : 3, largeAnimal, null);
+            world.add(carcass);
+            world.setTile(animalLocation, carcass);
+        }
+    }
 
     public void newDay(World world) {
         if (!this.hasEaten) {
@@ -44,6 +61,16 @@ public abstract class Animal implements Actor {
     public void newNight(World world) {
         reproducedTonight = false;
     }
+
+    public int getHealth() { return health; }
+
+    public int getEnergy() { return energy; }
+
+    public int getAge() { return age; }
+
+    public boolean getLargeAnimal() { return largeAnimal; }
+
+    public boolean getHasEaten() { return hasEaten; }
 
     public abstract Location getLocation(World world);
 
@@ -101,16 +128,6 @@ public abstract class Animal implements Actor {
 
         if (health <= 0 || energy <= 0) {
             onAnimalDeath(world);
-            dead = true;
-
-            Location animalLocation = getLocation(world);
-            world.delete(this);
-
-            if (world.isTileEmpty(animalLocation)) {
-                Carcass carcass = new Carcass(largeAnimal ? 5 : 3, largeAnimal, null);
-                world.add(carcass);
-                world.setTile(animalLocation, carcass);
-            }
         }
 
         if (dead) return;

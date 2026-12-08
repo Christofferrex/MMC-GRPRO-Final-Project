@@ -1,3 +1,5 @@
+package abstractObjects;
+
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 
@@ -22,6 +24,8 @@ public abstract class Den extends Structure implements NonBlocking {
         if (atFullCapacity()) return;
         denizens.add(animal);
     }
+
+    public int getCapacity() { return capacity; }
 
     public boolean isDenizen(Animal animal) {
         return denizens.contains(animal);

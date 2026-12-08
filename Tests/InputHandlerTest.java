@@ -1,8 +1,18 @@
+import abstractObjects.Animal;
+import animals.Bear;
+import animals.Rabbit;
+import animals.Wolf;
+import fungi.Cordyceps;
+import fungi.Fungi;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.dens.Burrow;
+import structures.food.BerryBush;
+import structures.food.Carcass;
+import structures.food.Grass;
 
 import java.io.File;
 import java.io.FileNotFoundException;

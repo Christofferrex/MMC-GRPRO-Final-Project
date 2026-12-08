@@ -1,8 +1,10 @@
+import animals.Wolf;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.food.Carcass;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +80,7 @@ class WolfTest {
         //Leaves den if full
         firstWolf.enterDen(w);
         firstWolf.getDen().removeDenizen(firstWolf);
-        for (int i = 0; i < firstWolf.getDen().capacity; i++) {
+        for (int i = 0; i < firstWolf.getDen().getCapacity(); i++) {
             firstWolf.getDen().addDenizen(wolves.get(1));
         }
         firstWolf.leaveDenIfInside(w);
@@ -93,16 +95,16 @@ class WolfTest {
         Wolf newWolf = new Wolf(1, 2, 0, null, false, null);
         w.add(newWolf);
         w.setTile(new Location(1, 0), newWolf);
-        assertEquals(2, newWolf.health);
+        assertEquals(2, newWolf.getHealth());
         firstWolf.attackOrEatNearby(w);
-        assertEquals(1, newWolf.health);
+        assertEquals(1, newWolf.getHealth());
         w.delete(newWolf);
         Wolf secondWolf = wolves.get(1);
         w.move(firstWolf, new Location(0, 0));
         w.move(secondWolf, new Location(1, 0));
-        assertEquals(2, secondWolf.health);
+        assertEquals(2, secondWolf.getHealth());
         firstWolf.attackOrEatNearby(w);
-        assertEquals(2, secondWolf.health);
+        assertEquals(2, secondWolf.getHealth());
 
         //Eating carcasses
         setUp();
@@ -112,12 +114,12 @@ class WolfTest {
         w.add(carcass);
         w.setTile(new Location(1, 0), carcass);
         assertEquals(2, carcass.getHealth());
-        assertFalse(firstWolf.hasEaten);
-        assertEquals(2, firstWolf.health);
+        assertFalse(firstWolf.getHasEaten());
+        assertEquals(2, firstWolf.getHealth());
         firstWolf.attackOrEatNearby(w);
         assertEquals(1, carcass.getHealth());
-        assertTrue(firstWolf.hasEaten);
-        assertEquals(3, firstWolf.health);
+        assertTrue(firstWolf.getHasEaten());
+        assertEquals(3, firstWolf.getHealth());
     }
 
     @Test

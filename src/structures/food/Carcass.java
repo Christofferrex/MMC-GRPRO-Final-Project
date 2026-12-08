@@ -1,3 +1,8 @@
+package structures.food;
+
+import abstractObjects.Structure;
+import enums.FoodType;
+import fungi.Fungi;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
@@ -13,7 +18,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     private Random r;
     private Fungi fungi;
 
-    Carcass(int health, boolean isLarge, Fungi fungi) {
+    public Carcass(int health, boolean isLarge, Fungi fungi) {
         super(health);
         this.isLarge = isLarge;
         this.fungi = fungi;

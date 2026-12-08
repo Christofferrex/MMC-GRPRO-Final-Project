@@ -1,3 +1,5 @@
+import animals.Bear;
+import animals.Rabbit;
 import itumulator.world.World;
 import itumulator.world.Location;
 
@@ -5,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.food.BerryBush;
+import structures.food.Carcass;
 
 class BearTest {
 
@@ -53,17 +57,17 @@ class BearTest {
     @Test
     void findAndEatFood() {
         assertTrue(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
-        assertTrue(b.hasEaten);
+        assertTrue(b.getHasEaten());
         assertEquals(4, c.getHealth());
         w.move(c, new Location(0, 0));
         b.resetHasEaten();
         assertTrue(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
-        assertTrue(b.hasEaten);
+        assertTrue(b.getHasEaten());
         assertFalse(bb.isBerriesAvailable());
         w.move(bb, new Location(14,14));
         b.resetHasEaten();
         assertFalse(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
-        assertFalse(b.hasEaten);
+        assertFalse(b.getHasEaten());
     }
 
     @Test

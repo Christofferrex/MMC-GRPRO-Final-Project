@@ -1,7 +1,14 @@
+package animals;
+
+import abstractObjects.Animal;
+import enums.FoodType;
+import fungi.Cordyceps;
+import structures.dens.WolfDen;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.Location;
 import itumulator.world.World;
+import structures.food.Carcass;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -50,7 +57,9 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
         return baby;
     }
 
+    @Override
     public void onAnimalDeath(World world) {
+        super.onAnimalDeath(world);
         List<Wolf> cachedPack = new ArrayList<>(pack);
         for (Wolf wolf : cachedPack) {
             wolf.removeFromPack(this);
@@ -125,10 +134,10 @@ public class Wolf extends Animal implements DynamicDisplayInformationProvider {
     }
 
     public void nightLogic(World world) {
-        if (!inDen && den != null) { //Pathfind towards Den
+        if (!inDen && den != null) { //Pathfind towards abstractObjects.Den
             moveTowards(world, den.denLocation());
             enterNearbyDen(world);
-        } else if (den == null) { //Find or create Den
+        } else if (den == null) { //Find or create abstractObjects.Den
             searchForAndJoinDen();
             if (den == null) this.digDen(world);
         } else { //Reproduction
