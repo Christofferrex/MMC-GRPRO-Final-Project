@@ -88,7 +88,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
      * @param world: used to get the tiles surrounding the Bear's current location, and to move the Bear to a randomly selected tile, of the tiles available.
      */
     @Override
-    protected void randomMovement(World world){
+    public void randomMovement(World world){
         Set<Location> neighbours = world.getEmptySurroundingTiles(getLocation(world));
         Set<Location> roaming = territory(world);
         neighbours.retainAll(roaming);
@@ -102,7 +102,7 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
      * method to check whether the surrounding tiles are an instance of Carcass or BerryBush, and if they are then it will eat, prioritizing eating instances of Carcass.
      * @param world: used to check what is on the neighbouring tiles, if there are any objects on those tiles.
      * @param neighbours: a set containing locations the Bear checks for food (Carcass' and BerryBushes).
-     * @return: the method returns a true value if the Bear has found something and eaten it, else it will return false.
+     * @return: the method returns true if the Bear has found something and eaten it, else it will return false.
      */
     public boolean findAndEatFood(World world, Set<Location> neighbours){
         Carcass c = null;
@@ -127,10 +127,10 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
     }
 
     /**
-     *
-     * @param world
-     * @param territory
-     * @return
+     * method to see if an object of the Animal class, and that isn't the Bear itself, is standing on a tile within the Bear's territory. It also assigns the target Animal's location to a Location variable (preyLocation)
+     * @param world: used to find the objects on the tiles of the Territory.
+     * @param territory: argument of the Set datastructure, the Set being the designated collection of Locations we want to check.
+     * @return: returns true if there is an animal on any of the tiles within the given Set of Locations. If there is no Animal on any of those tiles, then it returns false.
      */
     public boolean isHunting(World world, Set<Location> territory){
         for(Location plot : territory){
@@ -142,6 +142,10 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
         return false;
     }
 
+    /**
+     * method to make the bear move towards and attack the prey found using the isHunting() method.
+     * @param world: used to check if the tile where the prey was last seen, still contains an animal.
+     */
     public void hunt(World world) {
         moveTowards(world, preyLocation);
         Location bearLocation = this.getLocation(world);
@@ -152,6 +156,10 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
         }
     }
 
+    /**
+     * used to change a boolean variable (sleeping), depending on whether it was day or night. The boolean variable is used in the DisplayInformation getInformation() method to change the sprite used.
+     * @param world: used to check whether it is daytime or nighttime.
+     */
     public void isSleeping(World world){
         if(world.isNight()){
             this.sleeping = true;
@@ -160,6 +168,9 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
         }
     }
 
+    /**
+     * overrides the super class' (Animal) ageUp() method, to make the bear age slower and get stronger the older it gets.
+     */
     @Override
     public void ageUp() {
         age++;
@@ -169,6 +180,10 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
         }
     }
 
+    /**
+     * method to change the sprites used, under different circumstances, these circumstances being: the Bear's age, whether it is sleeping, and whether it is infected with cordyceps
+     * @return: the specific sprite that should be displayed, and a color if the sprite doesn't work.
+     */
     @Override
     public DisplayInformation getInformation() {
         if(age >= 3) {
@@ -195,10 +210,19 @@ public class Bear extends Animal implements DynamicDisplayInformationProvider{
         return new DisplayInformation(Color.red, "bear-small");
     }
 
+    /**
+     * would be used to create a new bear if two bears reproduced.
+     * @return: function hasn't been implemented, so it cant be triggered, but if it was to be triggered it would currently return a null. If it was fully implemented, it would return a new Bear.
+     */
     public Bear createOffspring(){
         return null; //will be changed if going in rut gets added, should be easy enough to change the methods that would need changing
     }
 
+    /**
+     * used to get the Bear's location when it is needed, such as for comparing positions for the sake pathfinding.
+     * @param world: used to get the location of the tile the bear is on.
+     * @return: an object of the Location type, specifically the location of the tile the Bear is on. If the Bear doesn't exist, then it returns null.
+     */
     public Location getLocation(World world) {
         if(world.contains(this)){return world.getLocation(this);}
         return null;
