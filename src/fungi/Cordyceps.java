@@ -1,3 +1,6 @@
+package fungi;
+
+import abstractObjects.Animal;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -16,7 +19,7 @@ public class Cordyceps extends Fungi {
 
         if (host != null && !world.contains(host)) onHostDeath(world);
         else if (host != null && timeInWorld % 20 == 0) consumeHost(world);
-        else if (timeInWorld % 20 == 0) takeDamage(1);
+        else if (timeInWorld % 20 == 0) damageStructure(1, world);
 
         if (health <= 0) {
             death(world);

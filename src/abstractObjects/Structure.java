@@ -1,3 +1,6 @@
+package abstractObjects;
+
+import enums.FoodType;
 import itumulator.world.World;
 
 public abstract class Structure {

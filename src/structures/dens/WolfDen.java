@@ -1,3 +1,7 @@
+package structures.dens;
+
+import abstractObjects.Animal;
+import abstractObjects.Den;
 import itumulator.world.Location;
 
 import java.util.ArrayList;
@@ -14,7 +18,7 @@ public class WolfDen extends Den {
         int animalsReady = 0;
         List<Animal> readyAnimals = new ArrayList<>();
         for (Animal animal : currentAnimals) {
-            if (animal != null && !animal.getReproducedTonight() && animal.age >= 2) {
+            if (animal != null && !animal.getReproducedTonight() && animal.getAge() >= 2) {
                 animalsReady++;
                 readyAnimals.add(animal);
             }

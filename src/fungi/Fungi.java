@@ -1,24 +1,30 @@
+package fungi;
+
+import abstractObjects.Animal;
+import abstractObjects.Den;
+import abstractObjects.Structure;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
+import structures.food.Carcass;
+import structures.food.Grass;
 
 import java.awt.*;
 import java.util.Random;
 import java.util.Set;
 
-public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvider {
+public class Fungi extends Structure implements Actor, NonBlocking, DynamicDisplayInformationProvider {
     protected Object host;
     protected Location location;
-    protected int health;
     protected int timeInWorld;
     protected boolean largeFungi;
 
     public Fungi(Location location, int health, World world) {
+        super(health);
         this.location = location;
-        this.health = health;
         timeInWorld = 0;
 
         world.add(this);
@@ -26,7 +32,7 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
 
     public void setHost(Object host) {
         this.host = host;
-        if (host instanceof Animal animalHost) largeFungi = animalHost.largeAnimal;
+        if (host instanceof Animal animalHost) largeFungi = animalHost.getLargeAnimal();
         else if (host instanceof Carcass carcass) largeFungi = carcass.getSize();
     }
 
@@ -36,7 +42,7 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
 
         if (host != null && !world.contains(host)) onHostDeath(world);
         else if (host != null && timeInWorld % 20 == 0) consumeHost(world);
-        else if (timeInWorld % 20 == 0) takeDamage(1);
+        else if (timeInWorld % 20 == 0) damageStructure(1, world);
 
         if (health <= 0) {
             death(world);
@@ -66,12 +72,7 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
         return new DisplayInformation(Color.orange, "fungi-small");
     }
 
-    public void takeDamage(int damage) {
-        health -= damage;
-    }
-
     public void death(World world) {
-        world.delete(this);
         if (!(world.getNonBlocking(location) instanceof Den)) {
             Grass grass = new Grass(new Random().nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), location);
             world.add(grass);

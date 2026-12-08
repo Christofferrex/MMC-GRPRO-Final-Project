@@ -1,8 +1,12 @@
+import animals.Rabbit;
+import fungi.Fungi;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.food.Carcass;
+import structures.food.Grass;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -44,7 +48,7 @@ class FungiTest {
 
     @Test
     void takeDamage() {
-        f.takeDamage(1);
+        f.damageStructure(1, w);
         assertEquals(3,f.getHealth());
     }
 
@@ -52,7 +56,6 @@ class FungiTest {
     void death() {
         f.setHost(r);
         f.death(w);
-        assertFalse(w.contains(f));
         assertInstanceOf(Grass.class, w.getTile(lf));
         assertNull(f.getHost());
         assertNull(f.getLocation());

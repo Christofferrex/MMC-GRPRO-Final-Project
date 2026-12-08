@@ -1,16 +1,23 @@
+package animals;
+
 import java.awt.*;
 import java.util.*;
 import java.util.List;
 
+import abstractObjects.Animal;
+import abstractObjects.Structure;
+import enums.FoodType;
+import fungi.Cordyceps;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.*;
+import structures.dens.Burrow;
 
 public class Rabbit extends Animal implements DynamicDisplayInformationProvider {
     private boolean inBurrow;
     private Burrow burrow;
 
-    Rabbit(int energy, int health, int age, Cordyceps cordyceps, boolean inBurrow, Burrow burrow) {
+    public Rabbit(int energy, int health, int age, Cordyceps cordyceps, boolean inBurrow, Burrow burrow) {
         super(energy, health, age, cordyceps);
         this.inBurrow = inBurrow;
         this.burrow = burrow;
@@ -22,7 +29,9 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         return new Rabbit(5, 3, 0, null, true, burrow);
     }
 
+    @Override
     public void onAnimalDeath(World world) {
+        super.onAnimalDeath(world);
         if (burrow != null) {
             burrow.removeDenizen(this);
             burrow.animalLeaving(this);
@@ -73,9 +82,9 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     }
 
     public void nightLogic(World world) {
-        if (!inBurrow && burrow != null) { //Pathfind towards Burrow
+        if (!inBurrow && burrow != null) { //Pathfind towards structures.dens.Burrow
             moveTowards(world, burrow.denLocation());
-        } else if (burrow == null) { //Find or create Burrow
+        } else if (burrow == null) { //Find or create structures.dens.Burrow
             searchForAndJoinBurrow(world, 3);
             if (burrow == null) this.digBurrow(world);
         }
@@ -83,7 +92,7 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         //enters a burrow if the rabbit is on top of, or next to, one and its night
         if (!inBurrow && burrow != null) {
             enterNearbyDen(world);
-        } else if (inBurrow) { //Rabbit breeds in Burrow
+        } else if (inBurrow) { //animals.Rabbit breeds in structures.dens.Burrow
             reproduceIfPossible(world);
         }
     }

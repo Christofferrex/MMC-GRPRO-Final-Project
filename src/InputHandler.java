@@ -1,5 +1,14 @@
+import animals.Bear;
+import animals.Rabbit;
+import animals.Wolf;
+import fungi.Cordyceps;
+import fungi.Fungi;
 import itumulator.world.Location;
 import itumulator.world.World;
+import structures.dens.Burrow;
+import structures.food.BerryBush;
+import structures.food.Carcass;
+import structures.food.Grass;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -77,8 +86,7 @@ public class InputHandler {
                     case "grass" -> new Grass(r.nextInt(Grass.getMinHealth(), Grass.getMaxHealth()), location);
                     case "rabbit" -> new Rabbit(5, 3, 2, cordyceps, false, null);
                     case "burrow" -> new Burrow(3, 5, location);
-                    case "berrybush" -> new BerryBush(1);
-                    case "berry" -> new BerryBush(1);
+                    case "berrybush", "berry" -> new BerryBush(1);
                     case "carcass" -> new Carcass(3,false, fungi);
                     case "largecarcass" -> new Carcass(6, true, fungi);
                     case "bear" -> new Bear(3, 10, 3, cordyceps, territoryCenter == null ? location : territoryCenter);

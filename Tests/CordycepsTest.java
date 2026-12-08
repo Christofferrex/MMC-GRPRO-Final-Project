@@ -1,3 +1,5 @@
+import animals.Rabbit;
+import fungi.Cordyceps;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;

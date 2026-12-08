@@ -1,7 +1,10 @@
+import abstractObjects.Animal;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import structures.food.BerryBush;
+import structures.food.Carcass;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,11 +22,6 @@ class AnimalTest {
             @Override
             public Object createOffspring() {
                 return null;
-            }
-
-            @Override
-            public void onAnimalDeath(World world) {
-
             }
 
             @Override
@@ -52,43 +50,43 @@ class AnimalTest {
     @Test
     void ageUp() {
         a.ageUp();
-        assertEquals(1, a.age);
-        assertEquals(3, a.energy);
+        assertEquals(1, a.getAge());
+        assertEquals(3, a.getEnergy());
         a.ageUp();
-        assertEquals(2, a.age);
-        assertEquals(2., a.energy);
+        assertEquals(2, a.getAge());
+        assertEquals(2., a.getEnergy());
     }
 
     @Test
     void energyDown() {
         a.energyDown();
-        assertEquals(2, a.energy);
+        assertEquals(2, a.getEnergy());
     }
 
     @Test
     void eat() {
         a.eat();
-        assertTrue(a.hasEaten);
-        assertEquals(4,a.health);
+        assertTrue(a.getHasEaten());
+        assertEquals(4,a.getHealth());
     }
 
     @Test
     void starve() {
         a.starve();
-        assertEquals(2,a.health);
+        assertEquals(2,a.getHealth());
     }
 
     @Test
     void takeDamage() {
         a.takeDamage(2);
-        assertEquals(1,a.health);
+        assertEquals(1,a.getHealth());
     }
 
     @Test
-    void removalOnDeath() {
-        a.takeDamage(3);
-        a.act(w);
+    void onAnimalDeath() {
+        a.onAnimalDeath(w);
         assertFalse(w.contains(a));
+        assertInstanceOf(Carcass.class, w.getTile(la));
     }
 
     @Test
