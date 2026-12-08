@@ -107,7 +107,7 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
         }
     }
 
-    private boolean findAndEatFood(World world, Set<Location> neighbours) {
+    public boolean findAndEatFood(World world, Set<Location> neighbours) {
         for (Location neighbour : neighbours) {
             if (world.containsNonBlocking(neighbour) && world.getTile(neighbour) instanceof NonBlocking) {
                 world.move(this, neighbour);
