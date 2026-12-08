@@ -50,11 +50,6 @@ class BearTest {
     }
 
     @Test
-    void territory() {
-        //we will come back to this one if at all
-    }
-
-    @Test
     void findAndEatFood() {
         assertTrue(b.findAndEatFood(w, w.getSurroundingTiles(b.getLocation(w))));
         assertTrue(b.getHasEaten());
@@ -82,5 +77,14 @@ class BearTest {
         assertTrue(b.isHunting(w, b.territory(w)));
         b.hunt(w);
         assertEquals(1, r.getHealth());
+    }
+
+    @Test
+    void randomMovement(){
+        b.randomMovement(w);
+        assertFalse(b.getLocation(w).getX() == center.getX() && b.getLocation(w).getY() == center.getY());
+        w.move(b, new Location(14,14));
+        b.randomMovement(w);
+        assertTrue(b.getLocation(w).getX() == 14 && b.getLocation(w).getY() == 14);
     }
 }
