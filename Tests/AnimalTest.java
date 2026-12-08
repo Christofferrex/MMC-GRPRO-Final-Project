@@ -85,6 +85,13 @@ class AnimalTest {
     }
 
     @Test
+    void removalOnDeath() {
+        a.takeDamage(3);
+        a.act(w);
+        assertFalse(w.contains(a));
+    }
+
+    @Test
     void moveTowards() {
         for (int i = 0; i < 2; i++) {
             a.moveTowards(w,lt);

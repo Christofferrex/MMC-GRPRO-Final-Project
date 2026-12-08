@@ -34,10 +34,15 @@ class CordycepsTest {
     void tearDown() {
     }
 
+    //test for cordyceps being able
     @Test
     void spread() {
         assertTrue(r2.hasCordyceps());
         assertFalse(r.hasCordyceps());
+        c.spread(w);
+        assertTrue(r2.hasCordyceps());
+        assertFalse(r.hasCordyceps());
+        w.move(r,new Location(lr.getX()-1,lr.getY()-1));
         c.spread(w);
         assertTrue(r2.hasCordyceps());
         assertTrue(r.hasCordyceps());
