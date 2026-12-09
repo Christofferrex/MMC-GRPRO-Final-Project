@@ -19,7 +19,7 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
     private final Random r;
 
     /**
-     * initializes a BerryBush with a set health. The BerryBush's foodType is set to plant,
+     * Initializes a BerryBush with a set health. The BerryBush's foodType is set to plant,
      * it doesn't have berries on it at the start and also sets a new Random that will be used
      * to grow berries.
      * @param health of the BerryBush.
@@ -33,7 +33,7 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
 
 
     /**
-     * method that gets the health of the BerryBush.
+     * Method that gets the health of the BerryBush.
      * @return health of the BerryBush.
      */
     public int getHealth() {
@@ -41,7 +41,7 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
     }
 
     /**
-     * method that helps set the DisplayInformation of the BerryBush dependent on if
+     * Method that helps set the DisplayInformation of the BerryBush dependent on if
      * the BerryBush has berries or not.
      * @return DisplayInformation of the BerryBush.
      */
@@ -54,7 +54,7 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
     }
 
     /**
-     * method that checks if the BerryBush's random is equal to or below a certain threshold, being 1%, in which it will then
+     * Method that checks if the BerryBush's random is equal to or below a certain threshold, being 1%, in which it will then
      * call makeBerriesAvailable(), which grows berries in the bush.
      * @param world providing details of the position on which the actor is currently located and much more.
      */
@@ -65,21 +65,21 @@ public class BerryBush extends Structure implements Actor, DynamicDisplayInforma
     }
 
     /**
-     * method that sets berriesAvailable to true.
+     * Method that sets berriesAvailable to true.
      */
     public void makeBerriesAvailable() {
         berriesAvailable = true;
     }
 
     /**
-     * method that sets berriesAvailable to false.
+     * Method that sets berriesAvailable to false.
      */
     public void resetBerriesAvailable() {
         berriesAvailable = false;
     }
 
     /**
-     * method that checks if the bush contains berries.
+     * Method that checks if the bush contains berries.
      * @return berriesAvailable
      */
     public boolean isBerriesAvailable(){
