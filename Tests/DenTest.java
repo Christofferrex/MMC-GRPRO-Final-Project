@@ -1,6 +1,7 @@
 import animals.Rabbit;
 import animals.Wolf;
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -164,5 +165,24 @@ class DenTest {
         }
         assertTrue(wd.isFull());
         assertEquals(5, wd.animalAmount());
+    }
+
+    @Test
+    void isNonBlocking() {
+        //structures.dens.Burrow------------------------------------------------
+        assertInstanceOf(NonBlocking.class, b);
+        Rabbit rabbit = new Rabbit(1, 1, 0, null,false, b);
+        w.add(rabbit);
+        w.setTile(b.denLocation(), rabbit);
+        assertEquals(b, w.getNonBlocking(b.denLocation()));
+        assertEquals(rabbit, w.getTile(b.denLocation()));
+
+        //structures.dens.WolfDen------------------------------------------------
+        assertInstanceOf(NonBlocking.class, wd);
+        Wolf wolf = new Wolf(1, 1, 0, null,false, wd);
+        w.add(wolf);
+        w.setTile(wd.denLocation(), wolf);
+        assertEquals(wd, w.getNonBlocking(wd.denLocation()));
+        assertEquals(wolf, w.getTile(wd.denLocation()));
     }
 }

@@ -60,7 +60,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnGrass() {
+    void doesSpawnGrass() {
         writeToFile("15\nGrass 3\ngrass 1-2");
         createWorld();
 
@@ -70,7 +70,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnRabbit() {
+    void doesSpawnRabbit() {
         writeToFile("15\nRabbit 3\nrabbit 1-2");
         createWorld();
 
@@ -80,7 +80,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnBurrow() {
+    void doesSpawnBurrow() {
         writeToFile("15\nBurrow 3\nburrow 1-2");
         createWorld();
 
@@ -90,7 +90,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnWolf() {
+    void doesSpawnWolf() {
         writeToFile("15\nWolf 3\nwolf 3");
         createWorld();
 
@@ -109,7 +109,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnBear() {
+    void doesSpawnBear() {
         writeToFile("15\nBear 1 (2,4)\nBear 3\nbear 1-2");
         createWorld();
 
@@ -119,7 +119,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnBerryBush() {
+    void doesSpawnBerryBush() {
         writeToFile("15\nBerryBush 2\nBerry 3\nberrybush 1-2\nberry 1-2");
         createWorld();
 
@@ -129,7 +129,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnCarcass() {
+    void doesSpawnCarcass() {
         writeToFile("15\nCarcass 2\nLargeCarcass 3\ncarcass 1-2\nlargecarcass 1-2");
         createWorld();
 
@@ -141,7 +141,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnCarcassFungi() {
+    void doesSpawnCarcassFungi() {
         writeToFile("15\nCarcass fungi 2\nLargeCarcass fungi 3\ncarcass fungi 1-2\nlargecarcass fungi 1-2");
         createWorld();
 
@@ -156,7 +156,7 @@ class InputHandlerTest {
     }
 
     @Test
-    void spawnCortyceps() {
+    void doesSpawnCortyceps() {
         writeToFile("15\nCordyceps Rabbit 2\nCordyceps Wolf 3\nCordyceps Bear 1-2");
         createWorld();
 

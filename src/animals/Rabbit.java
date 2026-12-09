@@ -131,7 +131,7 @@ public class Rabbit extends Animal implements DynamicDisplayInformationProvider 
     }
 
     public void searchForAndJoinBurrow(World world, int searchRadius) {
-        Set<Location> surroundingTiles = world.getSurroundingTiles(searchRadius);
+        Set<Location> surroundingTiles = world.getSurroundingTiles(getLocation(world), searchRadius);
         for (Location location : surroundingTiles) {
             if (world.getNonBlocking(location) instanceof Burrow foundBurrow && !foundBurrow.atFullCapacity()) {
                 burrow = foundBurrow;

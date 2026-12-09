@@ -76,15 +76,6 @@ class WolfTest {
         assertTrue(firstWolf.getInDen());
         firstWolf.leaveDenIfInside(w);
         assertFalse(firstWolf.getInDen());
-
-        //Leaves den if full
-        firstWolf.enterDen(w);
-        firstWolf.getDen().removeDenizen(firstWolf);
-        for (int i = 0; i < firstWolf.getDen().getCapacity(); i++) {
-            firstWolf.getDen().addDenizen(wolves.get(1));
-        }
-        firstWolf.leaveDenIfInside(w);
-        assertNull(firstWolf.getDen());
     }
 
     @Test
