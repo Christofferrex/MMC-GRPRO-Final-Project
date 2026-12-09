@@ -24,7 +24,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     private Fungi fungi;
 
     /**
-     * initializes a Carcass with an amount of health. The Carcass can be large or not and
+     * Initializes a Carcass with an amount of health. The Carcass can be large or not and
      * the Carcass can contain a fungus or not. The Carcass sets a new Random, which will
      * determine if the Carcass grows a fungus or not.
      * Carcass' foodType is set to meat.
@@ -45,7 +45,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that gets the boolean value of isLarge, meaning if the Carcass is large or not.
+     * Method that gets the boolean value of isLarge, meaning if the Carcass is large or not.
      * @return isLarge the size of the Carcass.
      */
     public boolean getSize() {
@@ -53,7 +53,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that gets the health of the Carcass.
+     * Method that gets the health of the Carcass.
      * @return health of the Carcass.
      */
     public int getHealth() {
@@ -73,7 +73,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that ticks up the Carcass' timeInWorld and checks if it has spent too long in the World,
+     * Method that ticks up the Carcass' timeInWorld and checks if it has spent too long in the World,
      * if true it will then call the decompose() method.
      * also checks if the Random is equal to or below a certain threshold, that being 5%, in which it will then
      * grow a new fungus and become this fungus' host.
@@ -92,7 +92,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that sets the Carcass' health to 0 and removes it from the world.
+     * Method that sets the Carcass' health to 0 and removes it from the world.
      * @param world to remove the Carcass from the World.
      */
     public void decompose(World world) {
@@ -101,7 +101,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that sets the Carcass' Fungi to a newly grown fungus.
+     * Method that sets the Carcass' Fungi to a newly grown fungus.
      * @param newFungi the fungus that grows on the Carcass
      */
     public void setFungi(Fungi newFungi) {
@@ -109,7 +109,7 @@ public class Carcass extends Structure implements Actor, DynamicDisplayInformati
     }
 
     /**
-     * method that gets the boolean value for the Carcass' Fungi status.
+     * Method that gets the boolean value for the Carcass' Fungi status.
      * @return true if the Carcass has Fungi
      */
     public boolean hasFungi() {
