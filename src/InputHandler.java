@@ -20,7 +20,7 @@ import java.util.*;
 public class InputHandler {
     private final int worldSize;
     private final Scanner scanner;
-    Random r;
+    private final Random r;
 
     /**
      * A constructor that instantiates the {@link InputHandler} object by creating a new {@link Random} object and a new {@link Scanner} object which accepts the {@link File} given to the {@link InputHandler}. It also immediately reads and saves the size of the {@link World} from the inputfile.

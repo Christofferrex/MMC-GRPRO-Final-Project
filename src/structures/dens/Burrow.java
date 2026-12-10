@@ -3,6 +3,10 @@ package structures.dens;
 import abstractObjects.Den;
 import itumulator.world.Location;
 
+
+/**
+ * An extension of the Den class representing a Den for rabbits.
+ */
 public class Burrow extends Den {
     /**
      * constructor for the Burrow class, where it instantiates and initiates the class' and the super class' fields.

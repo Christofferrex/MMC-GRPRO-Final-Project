@@ -1,11 +1,16 @@
 package abstractObjects;
 
+import enums.FoodType;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * The Den class is a Structure implementing the NonBlocking interface, used as a home for Animals to live and reproduce in at night.
+ */
 public abstract class Den extends Structure implements NonBlocking {
     protected int capacity;
     protected final Animal[] currentAnimals;
@@ -24,6 +29,7 @@ public abstract class Den extends Structure implements NonBlocking {
         currentAnimals = new Animal[capacity];
         denizens = new ArrayList<>();
         this.location = location;
+        foodType = FoodType.none;
     }
 
     /**

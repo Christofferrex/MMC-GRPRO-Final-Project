@@ -13,6 +13,10 @@ import java.util.*;
 import java.util.List;
 import java.awt.*;
 
+
+/**
+ * An extension of the Animal class representing a Bear. Bears are territorial animals that hunt any Animal that enters their territory. They eat both berries and carcasses, and do nothing but sleep during the night.
+ */
 public class Bear extends Animal implements DynamicDisplayInformationProvider{
     private int strength;
     private Location territoryCenter;
